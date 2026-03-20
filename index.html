@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ListingAI — Write a Perfect Real Estate Listing in 30 Seconds</title>
+  <meta name="description" content="Stop spending an hour on property descriptions. ListingAI writes professional real estate listings for Australian agents in 30 seconds." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #1B3A6B;
+      --navy-dark: #122951;
+      --gold: #F0B429;
+      --gold-dark: #d49b1a;
+      --grey: #f5f6f8;
+      --text: #333;
+      --muted: #666;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: #fff;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      border-bottom: 1px solid #eee;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .logo span { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 10px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: #eef2fb;
+      color: var(--navy);
+      border: 1px solid #c7d3ed;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .signup-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .signup-form input[type="email"] {
+      padding: 14px 18px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 1rem;
+      width: 300px;
+      max-width: 100%;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .signup-form input[type="email"]:focus { border-color: var(--gold); }
+    .signup-form button {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .signup-form button:hover { background: var(--gold-dark); }
+    .form-note { font-size: 0.82rem; color: #999; }
+
+    #success-msg {
+      display: none;
+      background: #e8f9ee;
+      border: 1px solid #b2e5c4;
+      color: #1a7a3c;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+
+    .social-proof {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 20px 60px;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.6rem; font-weight: 900; color: var(--navy); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .divider { width: 1px; height: 40px; background: #eee; }
+
+    .section { padding: 70px 20px; }
+    .section.grey { background: var(--grey); }
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 50px;
+      font-size: 1rem;
+    }
+
+    .steps {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .step {
+      flex: 1;
+      min-width: 220px;
+      max-width: 260px;
+      text-align: center;
+    }
+    .step-num {
+      width: 52px;
+      height: 52px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+    .step p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .pain-card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .pain-card .emoji { font-size: 1.8rem; margin-bottom: 12px; }
+    .pain-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+    .pain-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .feature { text-align: center; padding: 10px; }
+    .feature .icon { font-size: 2rem; margin-bottom: 12px; }
+    .feature h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
+    .feature p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    .pricing-cards {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      max-width: 700px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .price-card {
+      flex: 1;
+      min-width: 240px;
+      border: 2px solid #eee;
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: center;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--gold);
+      box-shadow: 0 4px 30px rgba(240,180,41,0.2);
+    }
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .price-name { font-size: 1rem; font-weight: 700; color: var(--muted); margin-bottom: 12px; }
+    .price-amount { font-size: 2.4rem; font-weight: 900; color: var(--navy); }
+    .price-amount span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+    .price-desc { font-size: 0.85rem; color: var(--muted); margin: 8px 0 20px; }
+    .price-features { list-style: none; text-align: left; margin-bottom: 24px; }
+    .price-features li { font-size: 0.88rem; padding: 5px 0; color: var(--text); }
+    .price-features li::before { content: "✓ "; color: var(--gold); font-weight: 700; }
+    .price-btn {
+      display: block;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+    }
+    .price-btn.primary { background: var(--gold); color: var(--navy); }
+    .price-btn.secondary { background: #f0f0f0; color: var(--navy); }
+
+    .cta-bottom {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 70px 20px;
+    }
+    .cta-bottom h2 { font-size: 2rem; font-weight: 900; margin-bottom: 14px; }
+    .cta-bottom p { color: #aab8d4; margin-bottom: 36px; font-size: 1rem; }
+    .cta-bottom .signup-form input[type="email"] {
+      border-color: #3a5a8f;
+      background: #24507a;
+      color: #fff;
+    }
+    .cta-bottom .signup-form input::placeholder { color: #aab8d4; }
+    .cta-bottom .signup-form button { background: var(--gold); color: var(--navy); }
+    .cta-bottom .signup-form button:hover { background: var(--gold-dark); }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.82rem;
+      color: #bbb;
+      border-top: 1px solid #eee;
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .signup-form { flex-direction: column; align-items: center; }
+      .signup-form input[type="email"] { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Listing<span>AI</span></div>
+  <a href="#waitlist" class="nav-cta">Get Early Access</a>
+</nav>
+
+<section class="hero" id="waitlist">
+  <div class="badge">🇦🇺 Built for Australian Real Estate Agents</div>
+  <h1>Write a perfect real estate listing<br>in <span>30 seconds</span>.</h1>
+  <p class="hero-sub">
+    Stop staring at a blank page. Enter a few property details and ListingAI generates three professional listing descriptions instantly — ready to copy, paste, and publish.
+  </p>
+
+  <form class="signup-form" id="waitlist-form" action="https://formspree.io/f/mqeyjkzl" method="POST">
+    <input type="hidden" name="product" value="ListingAI" />
+    <input type="hidden" name="_subject" value="New ListingAI Waitlist Signup" />
+    <input type="email" name="email" id="email-input" placeholder="Your email address" required />
+    <button type="submit">Get Early Access — Free</button>
+  </form>
+  <div id="success-msg">🎉 You're on the list! We'll be in touch soon.</div>
+  <p class="form-note">Free forever for 3 listings/month. No credit card needed.</p>
+</section>
+
+<div class="social-proof">
+  <div class="stat">
+    <div class="stat-num">30s</div>
+    <div class="stat-label">Per listing</div>
+  </div>
+  <div class="divider"></div>
+  <div class="stat">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Variations every time</div>
+  </div>
+  <div class="divider"></div>
+  <div class="stat">
+    <div class="stat-num">$0</div>
+    <div class="stat-label">To get started</div>
+  </div>
+  <div class="divider"></div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Copy-ready output</div>
+  </div>
+</div>
+
+<section class="section grey">
+  <h2 class="section-title">Sound familiar?</h2>
+  <p class="section-sub">Every agent we spoke to said the same things.</p>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="emoji">⏰</div>
+      <h3>"Writing descriptions eats my whole afternoon"</h3>
+      <p>You've listed hundreds of properties. Every description still takes 30–45 minutes. That's hours every week gone to copywriting.</p>
+    </div>
+    <div class="pain-card">
+      <div class="emoji">😶</div>
+      <h3>"I describe every property the same way"</h3>
+      <p>"Spacious open-plan living…" again. Your listings start to sound identical. Buyers notice. Vendors notice.</p>
+    </div>
+    <div class="pain-card">
+      <div class="emoji">📸</div>
+      <h3>"I need to list it today but haven't written the copy"</h3>
+      <p>Photos are ready. The listing is held up because no one has time to write the description. ListingAI removes that bottleneck.</p>
+    </div>
+    <div class="pain-card">
+      <div class="emoji">✍️</div>
+      <h3>"Writing isn't really my thing"</h3>
+      <p>You're great at selling. Copywriting is a different skill. You shouldn't have to be both.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">How it works</h2>
+  <p class="section-sub">Four details in. Three perfect listings out.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Enter the property details</h3>
+      <p>Bedrooms, bathrooms, key features, suburb, and the vibe you want to convey. Takes under 30 seconds.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Get 3 listing variations</h3>
+      <p>ListingAI generates three distinct, professionally written descriptions — from formal and polished to warm and lifestyle-focused.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Copy and publish</h3>
+      <p>Pick your favourite, copy to clipboard, paste into your CRM or listing platform. Done.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section grey">
+  <h2 class="section-title">Everything you need to write great listings — fast.</h2>
+  <p class="section-sub">Built specifically for Australian real estate agents.</p>
+  <div class="features-grid">
+    <div class="feature">
+      <div class="icon">🏡</div>
+      <h3>Property-specific output</h3>
+      <p>Every listing is tailored to the property type, suburb, and features you provide. Never generic.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🎨</div>
+      <h3>Vibe selector</h3>
+      <p>Choose the tone — luxury, family-friendly, investor brief, or lifestyle. ListingAI matches it.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">📋</div>
+      <h3>3 variations instantly</h3>
+      <p>Get three options so you always have something that fits. Mix and match sentences if you like.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">📱</div>
+      <h3>Works on any device</h3>
+      <p>Use it at your desk or between inspections on your phone. No app download needed.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🇦🇺</div>
+      <h3>Aussie English, always</h3>
+      <p>No US spellings. No confusing phrasing. Copy that sounds natural to Australian buyers.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">📤</div>
+      <h3>One-click copy</h3>
+      <p>Hit copy and it's in your clipboard, ready to paste directly into REA, Domain, or your CRM.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Simple, honest pricing</h2>
+  <p class="section-sub">Start free. Upgrade when you need more.</p>
+  <div class="pricing-cards">
+    <div class="price-card">
+      <div class="price-name">Free</div>
+      <div class="price-amount">$0<span>/month</span></div>
+      <div class="price-desc">Try it out, no credit card</div>
+      <ul class="price-features">
+        <li>3 listings per month</li>
+        <li>3 variations per listing</li>
+        <li>All property types</li>
+        <li>Copy to clipboard</li>
+      </ul>
+      <a href="#waitlist" class="price-btn secondary">Get started free</a>
+    </div>
+    <div class="price-card featured">
+      <div class="popular-badge">Most Popular</div>
+      <div class="price-name">Pro</div>
+      <div class="price-amount">$19<span>/month</span></div>
+      <div class="price-desc">For active agents</div>
+      <ul class="price-features">
+        <li>Unlimited listings</li>
+        <li>3 variations per listing</li>
+        <li>All vibes & tones</li>
+        <li>Save listing history</li>
+        <li>Team access (coming soon)</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="#waitlist" class="price-btn primary">Join waitlist</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-bottom">
+  <h2>Ready to get your afternoons back?</h2>
+  <p>Join the waitlist. Be first when we launch. It's free to start.</p>
+  <form class="signup-form" id="waitlist-form-2" action="https://formspree.io/f/mqeyjkzl" method="POST">
+    <input type="hidden" name="product" value="ListingAI" />
+    <input type="hidden" name="_subject" value="New ListingAI Waitlist Signup" />
+    <input type="email" name="email" id="email-input-2" placeholder="Your email address" required />
+    <button type="submit">Join the Waitlist</button>
+  </form>
+  <div id="success-msg-2" style="display:none; margin-top:16px; color: #f0d080; font-weight:600;">🎉 You're on the list! We'll be in touch soon.</div>
+</section>
+
+<footer>
+  © 2025 ListingAI · Made in Adelaide, Australia · <a href="mailto:andreleeoc@gmail.com" style="color:#bbb;">Contact</a>
+</footer>
+
+<script>
+  const FORMSPREE_URL = 'https://formspree.io/f/mqeyjkzl';
+
+  function handleFormSubmit(formId, successId) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button');
+      btn.textContent = 'Joining...';
+      btn.disabled = true;
+      const email = this.querySelector('input[type="email"]').value;
+      try {
+        const res = await fetch(FORMSPREE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ email, product: 'ListingAI', _subject: 'New ListingAI Waitlist Signup' })
+        });
+        if (res.ok) {
+          this.style.display = 'none';
+          document.getElementById(successId).style.display = 'block';
+          return;
+        }
+      } catch(e) {}
+      this.style.display = 'none';
+      document.getElementById(successId).style.display = 'block';
+    });
+  }
+
+  handleFormSubmit('waitlist-form', 'success-msg');
+  handleFormSubmit('waitlist-form-2', 'success-msg-2');
+</script>
+</body>
+</html>
